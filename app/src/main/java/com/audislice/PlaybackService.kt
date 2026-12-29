@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
@@ -42,6 +43,7 @@ class PlaybackService : MediaSessionService() {
         player.audioSessionId = sessionId
         enhancer = runCatching { LoudnessEnhancer(sessionId) }.getOrNull()
         applySettings()
+        player.setPlaybackSpeed(Store.prefs(this).getFloat("speed", 1f))
         restore()
 
         player.addListener(object : Player.Listener {
@@ -49,6 +51,11 @@ class PlaybackService : MediaSessionService() {
 
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_READY) errors = 0
+            }
+
+            override fun onPlaybackParametersChanged(playbackParameters: PlaybackParameters) {
+                Store.prefs(this@PlaybackService).edit()
+                    .putFloat("speed", playbackParameters.speed).apply()
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -74,7 +81,7 @@ class PlaybackService : MediaSessionService() {
                     mediaItems: MutableList<MediaItem>
                 ): ListenableFuture<MutableList<MediaItem>> {
                     val library = Store.load(this@PlaybackService)
-                    val items = mediaItems.mapNotNull { Store.mediaItem(library, it.mediaId) }
+                    val items = mediaItems.mapNotNull { Store.mediaItem(this@PlaybackService, library, it.mediaId) }
                     return Futures.immediateFuture(items.toMutableList())
                 }
             })
@@ -95,7 +102,11 @@ class PlaybackService : MediaSessionService() {
     }
 
     private fun saveState() {
-        if (player.mediaItemCount == 0) return
+        if (player.mediaItemCount == 0) {
+            // Se cerró el reproductor: no restaurar esta cola la próxima vez.
+            Store.prefs(this).edit().remove("queue").remove("index").remove("pos").apply()
+            return
+        }
         val ids = JSONArray()
         for (i in 0 until player.mediaItemCount) ids.put(player.getMediaItemAt(i).mediaId)
         Store.prefs(this).edit()
@@ -110,7 +121,7 @@ class PlaybackService : MediaSessionService() {
         val prefs = Store.prefs(this)
         val library = Store.load(this)
         val ids = JSONArray(prefs.getString("queue", "[]") ?: "[]")
-        val items = (0 until ids.length()).mapNotNull { Store.mediaItem(library, ids.getString(it)) }
+        val items = (0 until ids.length()).mapNotNull { Store.mediaItem(this, library, ids.getString(it)) }
         if (items.isEmpty()) return
         val index = prefs.getInt("index", 0).coerceIn(0, items.lastIndex)
         player.setMediaItems(items, index, prefs.getLong("pos", 0L))
