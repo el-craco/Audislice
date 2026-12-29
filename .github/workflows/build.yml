@@ -27,7 +27,7 @@ jobs:
 
       - run: gradle assembleDebug --stacktrace
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
-          name: Audislice-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          archive: false
