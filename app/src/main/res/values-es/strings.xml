@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open">Abrir</string>
+    <string name="all">Todas</string>
+    <string name="play_favorites">Reproducir favoritas</string>
+    <string name="smart">Inteligente</string>
+    <string name="skip_silence">Sin silencios</string>
+    <string name="boost">Volumen extra: +%1$d dB</string>
+    <string name="empty_library">Tocá «Abrir» para elegir audios o videos de tu teléfono.</string>
+    <string name="favorites">Favoritos</string>
+    <string name="favorite">Favorito</string>
+    <string name="not_split">Sin dividir</string>
+    <string name="order">Orden</string>
+    <string name="shuffle">Azar</string>
+    <string name="split">Separar</string>
+    <string name="remove">Quitar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="remove_title">¿Quitar de Audislice?</string>
+    <string name="remove_text">Se borran sus divisiones. El archivo original queda en tu teléfono.</string>
+    <string name="play_next">Reproducir siguiente</string>
+    <string name="playing_next">Suena a continuación</string>
+    <string name="part_n">Parte %1$d</string>
+    <string name="file_default">Archivo</string>
+    <string name="queue">Cola</string>
+    <string name="queue_title">Cola de reproducción</string>
+    <string name="close">Cerrar</string>
+    <string name="stop_close">Detener y cerrar</string>
+    <string name="minimize">Minimizar</string>
+    <string name="previous">Anterior</string>
+    <string name="next">Siguiente</string>
+    <string name="play">Reproducir</string>
+    <string name="pause">Pausar</string>
+    <string name="repeat">Repetir</string>
+    <string name="speed">Velocidad</string>
+    <string name="back">Volver</string>
+    <string name="add_split">Agregar división</string>
+    <string name="range">Desde %1$s hasta %2$s</string>
+    <string name="from_current">Desde = actual</string>
+    <string name="to_current">Hasta = actual</string>
+    <string name="add_selection">Agregar selección</string>
+    <string name="selection_n">Selección %1$d: %2$s – %3$s</string>
+    <string name="split_all">Separar todo</string>
+    <string name="save_selections">Guardar solo selecciones</string>
+    <string name="mode_all">Aleatorio: todas</string>
+    <string name="mode_fav">Aleatorio: favoritas</string>
+    <string name="mode_fav_order">En orden: favoritas</string>
+    <string name="mode_order">En orden: %1$s</string>
+    <string name="mode_shuffle">Aleatorio: %1$s</string>
+    <string name="mode_smart">%1$s (inteligente)</string>
+
+    <plurals name="part_count">
+        <item quantity="one">%1$d parte (tocá para verla)</item>
+        <item quantity="other">%1$d partes (tocá para verlas)</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+</resources>
