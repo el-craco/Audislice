@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open">Open</string>
+    <string name="all">All</string>
+    <string name="play_favorites">Play favorites</string>
+    <string name="smart">Smart</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="boost">Extra volume: +%1$d dB</string>
+    <string name="empty_library">Tap “Open” to choose audio or video files from your phone.</string>
+    <string name="favorites">Favorites</string>
+    <string name="favorite">Favorite</string>
+    <string name="not_split">Not split</string>
+    <string name="order">In order</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="split">Split</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove_title">Remove from Audislice?</string>
+    <string name="remove_text">Its splits will be deleted. The original file stays on your phone.</string>
+    <string name="play_next">Play next</string>
+    <string name="playing_next">Will play next</string>
+    <string name="part_n">Part %1$d</string>
+    <string name="file_default">File</string>
+    <string name="queue">Queue</string>
+    <string name="queue_title">Play queue</string>
+    <string name="close">Close</string>
+    <string name="stop_close">Stop and close</string>
+    <string name="minimize">Minimize</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="repeat">Repeat</string>
+    <string name="speed">Speed</string>
+    <string name="back">Back</string>
+    <string name="add_split">Add split</string>
+    <string name="range">From %1$s to %2$s</string>
+    <string name="from_current">Start = current</string>
+    <string name="to_current">End = current</string>
+    <string name="add_selection">Add selection</string>
+    <string name="selection_n">Selection %1$d: %2$s – %3$s</string>
+    <string name="split_all">Split all</string>
+    <string name="save_selections">Save selections only</string>
+    <string name="mode_all">Shuffle: all</string>
+    <string name="mode_fav">Shuffle: favorites</string>
+    <string name="mode_fav_order">In order: favorites</string>
+    <string name="mode_order">In order: %1$s</string>
+    <string name="mode_shuffle">Shuffle: %1$s</string>
+    <string name="mode_smart">%1$s (smart)</string>
+
+    <plurals name="part_count">
+        <item quantity="one">%1$d part (tap to view)</item>
+        <item quantity="other">%1$d parts (tap to view)</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>
